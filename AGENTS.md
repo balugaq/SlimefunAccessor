@@ -18,9 +18,9 @@ SlimefunAccessor 是 Minecraft（Spigot/Paper）插件，Slimefun4 的附属插�
 
 ## 技术栈
 
-- Java 16（`maven.compiler.source/target = 16`，不要擅自升级）
-- Maven，`defaultGoal = clean package`，产物 `target/SlimefunAccessor v${version}.jar`
-- maven-shade-plugin 3.6.0（`minimizeJar=true`，打包时剔除 `META-INF/*`）
+- Java 21（`build.gradle.kts` 的 `options.release = 21`，已由原 Maven 16 升级）
+- Gradle（Kotlin DSL）：`./gradlew clean build`，产物 `build/libs/SlimefunAccessor-<version>.jar`；版本号来自 `gradle.properties`
+- shadow 插件（`com.gradleup.shadow`，`minimize()`，剔除 `META-INF/*`）
 - spigot-api 1.21-R0.1-SNAPSHOT（provided）
 - Slimefun4（jitpack，provided，硬依赖）
 - GuizhanLibPlugin 1.7.6（provided，softdepend）
@@ -31,10 +31,10 @@ SlimefunAccessor 是 Minecraft（Spigot/Paper）插件，Slimefun4 的附属插�
 
 ## 构建与验收
 
-- 构建：`mvn clean package`
+- 构建：`./gradlew clean build`（或本地 `gradle clean build`）
 - 没有单元测试框架，**编译通过 + 静态代码审查即为验收标准**。
 - 不要自行启动 Minecraft 服务器或浏览器做运行期验证；运行期表现由主人在测试服目视确认。静态推理的结论必须标注「待目视确认」，不能当视觉验收上报。
-- `target/`、`dependency-reduced-pom.xml` 是构建产物，不进 git。
+- `build/`、`.gradle/`、`target/` 是构建产物，不进 git。
 
 ## 项目结构
 
@@ -70,9 +70,9 @@ src/main/java/com/balugaq/slimefunaccessor/
 ## 已知问题 / 坑
 
 - **范围不一致**：`Accessor.DEFAULT_RANGE = 100`，但 RANGE 按钮 UI 提示和输入校验都是 1~32。改范围逻辑前先和主人确认预期行为。
-- `libs/JustEnoughGuide.jar` 是 system scope 本地 jar，缺失会导致 Maven 解析失败，不要删。
-- `maven-shade-plugin` 的 `minimizeJar=true` 会裁掉未引用到的依赖类，引入依赖反射/SPI 的库时要验证产物。
-- `plugin.yml` 里 `version: ${project.version}` 靠 Maven resource filtering 注入，不要手填版本号。
+- `libs/` 下的本地 jar（如 JustEnoughGuide）通过 `fileTree` 作为 `compileOnly` 引入，缺失会导致 Gradle 编译失败，不要删。
+- shadowJar 的 `minimize()` 会裁掉未引用到的依赖类，引入依赖反射/SPI 的库时要验证产物。
+- `plugin.yml` 里 `version: ${version}` 由 Gradle `processResources` 注入，不要手填版本号。
 - 插件实例是单例 `SlimefunAccessorPlugin.instance()`，调度任务统一走它。
 - **不要在本仓库执行 `git commit` / `push` / `rebase` / `reset` 等写操作**——提交权归主人，只把工作区留到可通过验收的状态，并给出建议的提交信息。
 

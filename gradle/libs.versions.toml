@@ -1,0 +1,32 @@
+# Gradle Version Catalog
+# 依赖集中管理：build.gradle.kts 里用 `libs.xxx` 引用。
+# alias 一律 kebab-case，Kotlin DSL 访问时自动转驼峰（如 `spigot-api` → `libs.spigot.api`）。
+
+[versions]
+# 原 pom：org.spigotmc:spigot-api:1.21-R0.1-SNAPSHOT（保留）
+spigot-api = "1.21-R0.1-SNAPSHOT"
+# 原 pom：com.github.SlimefunGuguProject:Slimefun4:b39097e015（JitPack 404，升到可用的 2025.1）
+slimefun4 = "2025.1"
+# 原 pom：net.guizhanss:GuizhanLibPlugin:1.7.6（Maven Central 可解析，保留）
+guizhan-lib-plugin = "1.7.6"
+# 原 pom：org.bstats:bstats-bukkit:3.0.2（统一到 3.2.1）
+bstats = "3.2.1"
+# 原 pom：org.projectlombok:lombok:1.18.34（统一到 1.18.48，旧版在 JDK 26 上注解处理器初始化失败）
+lombok = "1.18.48"
+# 原 pom：com.google.code.findbugs:annotations:3.0.1u2（保留）
+findbugs-annotations = "3.0.1u2"
+
+shadow = "9.6.1"
+run-paper = "3.1.0"
+
+[libraries]
+spigot-api = { module = "org.spigotmc:spigot-api", version.ref = "spigot-api" }
+slimefun4 = { module = "com.github.SlimefunGuguProject:Slimefun4", version.ref = "slimefun4" }
+guizhan-lib-plugin = { module = "net.guizhanss:GuizhanLibPlugin", version.ref = "guizhan-lib-plugin" }
+bstats-bukkit = { module = "org.bstats:bstats-bukkit", version.ref = "bstats" }
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
+findbugs-annotations = { module = "com.google.code.findbugs:annotations", version.ref = "findbugs-annotations" }
+
+[plugins]
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+run-paper = { id = "xyz.jpenilla.run-paper", version.ref = "run-paper" }
