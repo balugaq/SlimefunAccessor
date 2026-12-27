@@ -4,7 +4,7 @@
 
 [versions]
 # 原 pom：org.spigotmc:spigot-api:1.21-R0.1-SNAPSHOT（保留）
-spigot-api = "1.21-R0.1-SNAPSHOT"
+spigot-api = "26.4.1-R0.1-SNAPSHOT"
 # 原 pom：com.github.SlimefunGuguProject:Slimefun4:b39097e015（JitPack 404，升到可用的 2025.1）
 slimefun4 = "2025.1"
 # 原 pom：net.guizhanss:GuizhanLibPlugin:1.7.6（Maven Central 可解析，保留）
