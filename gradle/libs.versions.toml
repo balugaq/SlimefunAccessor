@@ -8,7 +8,7 @@ spigot-api = "1.21-R0.1-SNAPSHOT"
 # 原 pom：com.github.SlimefunGuguProject:Slimefun4:b39097e015（JitPack 404，升到可用的 2025.1）
 slimefun4 = "2025.1"
 # 原 pom：net.guizhanss:GuizhanLibPlugin:1.7.6（Maven Central 可解析，保留）
-guizhan-lib-plugin = "1.7.6"
+guizhan-lib-plugin = "3.1.0"
 # 原 pom：org.bstats:bstats-bukkit:3.0.2（统一到 3.2.1）
 bstats = "3.2.1"
 # 原 pom：org.projectlombok:lombok:1.18.34（统一到 1.18.48，旧版在 JDK 26 上注解处理器初始化失败）
