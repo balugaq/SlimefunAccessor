@@ -17,7 +17,7 @@ lombok = "1.18.48"
 findbugs-annotations = "3.0.1u2"
 
 shadow = "9.6.1"
-run-paper = "3.1.0"
+run-paper = "3.2.0"
 
 [libraries]
 spigot-api = { module = "org.spigotmc:spigot-api", version.ref = "spigot-api" }
